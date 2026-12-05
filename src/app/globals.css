@@ -1,2 +1,7 @@
 @import "tailwindcss";
 
+body {
+  background-color: #1c1917; /* Outer frame backdrop matching your mockup */
+  margin: 0;
+  padding: 0;
+}
