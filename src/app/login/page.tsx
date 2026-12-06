@@ -36,15 +36,19 @@ export default function LoginPage() {
 			return;
 		}
 
-		// Look up the role so admins go straight to the admin page
+		// Look up the role so each user goes straight to the right dashboard
 		const { data: profile } = await supabase
 			.from("profiles")
 			.select("role")
 			.eq("id", data.user.id)
 			.maybeSingle();
 
-		// Everyone else goes to /dashboard, which routes mentors and pending applicants
-		router.replace(profile?.role === "admin" ? "/admin" : "/dashboard");
+		const destination =
+			profile?.role === "admin" ? "/admin" :
+			profile?.role === "mentor" ? "/mentor" :
+			"/dashboard"; // mentees, and pending or rejected mentor applicants
+
+		router.replace(destination);
 		router.refresh();
 	}
 
