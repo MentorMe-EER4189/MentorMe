@@ -128,7 +128,7 @@ function Field({ label, id, error, children }: { label: string; id: string; erro
 }
 
 const ACCOUNT_TYPES: { value: AccountType; title: string; hint: string }[] = [
-	{ value: "mentee", title: "I want a mentor", hint: "Start right away" },
+	{ value: "mentee", title: "I want a mentee", hint: "Start right away" },
 	{ value: "mentor", title: "I want to mentor", hint: "Needs admin approval" },
 ];
 
