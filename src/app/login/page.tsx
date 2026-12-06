@@ -21,7 +21,7 @@ export default function LoginPage() {
 		setError("");
 		setShowSignupHint(false);
 
-		const { error } = await supabase.auth.signInWithPassword({ email, password });
+		const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
 		if (error) {
 			if (error.code === "invalid_credentials") {
@@ -36,14 +36,29 @@ export default function LoginPage() {
 			return;
 		}
 
-		router.push("/dashboard");
+		// Look up the role so admins go straight to the admin page
+		const { data: profile } = await supabase
+			.from("profiles")
+			.select("role")
+			.eq("id", data.user.id)
+			.maybeSingle();
+
+		// Everyone else goes to /dashboard, which routes mentors and pending applicants
+		router.replace(profile?.role === "admin" ? "/admin" : "/dashboard");
 		router.refresh();
 	}
 
 	const inputClass = "mt-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm outline-none transition placeholder:text-white/25 focus:border-orange-400";
 
 	return (
-		<main className="grid min-h-screen place-items-center bg-[#090909] px-6 text-white selection:bg-orange-400 selection:text-black">
+		<main className="relative grid min-h-screen place-items-center bg-[#090909] px-6 text-white selection:bg-orange-400 selection:text-black">
+			<Link
+				href="/"
+				className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/65 transition hover:border-orange-400 hover:bg-orange-400 hover:text-black"
+			>
+				<span aria-hidden="true">←</span> Back to home
+			</Link>
+
 			<div className="w-full max-w-md">
 				<Link href="/" className="mb-8 flex items-center justify-center gap-2 text-lg font-semibold tracking-tight">
 					<span className="grid h-8 w-8 place-items-center rounded-lg bg-orange-400 font-black text-black">m</span>
@@ -55,10 +70,10 @@ export default function LoginPage() {
 					<p className="mt-2 text-sm text-white/50">Log in to continue your mentorship journey.</p>
 
 					<label className="mt-7 block text-xs text-white/60" htmlFor="email">Email</label>
-					<input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputClass} />
+					<input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputClass} />
 
 					<label className="mt-5 block text-xs text-white/60" htmlFor="password">Password</label>
-					<input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className={inputClass} />
+					<input id="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className={inputClass} />
 
 					{error && <p className="mt-4 text-xs text-red-400">{error}</p>}
 					{showSignupHint && (

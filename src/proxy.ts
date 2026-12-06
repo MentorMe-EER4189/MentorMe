@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
+const protectedPaths = ["/dashboard", "/mentor", "/admin", "/pending"];
+
 export async function proxy(request: NextRequest) {
 	let response = NextResponse.next({ request });
 
@@ -24,12 +26,19 @@ export async function proxy(request: NextRequest) {
 	);
 
 	const { data: { user } } = await supabase.auth.getUser();
+	const path = request.nextUrl.pathname;
 
-	if (user && (request.nextUrl.pathname === "/login" || request.nextUrl.pathname === "/signup")) {
-	const url = request.nextUrl.clone();
-	url.pathname = "/dashboard";
-	return NextResponse.redirect(url);
-}
+	if (!user && protectedPaths.some((p) => path.startsWith(p))) {
+		const url = request.nextUrl.clone();
+		url.pathname = "/login";
+		return NextResponse.redirect(url);
+	}
+
+	if (user && (path === "/login" || path === "/signup")) {
+		const url = request.nextUrl.clone();
+		url.pathname = "/dashboard"; // /dashboard routes each role to its own page
+		return NextResponse.redirect(url);
+	}
 
 	return response;
 }
