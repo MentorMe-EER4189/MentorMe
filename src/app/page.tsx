@@ -6,6 +6,7 @@ import UpcomingSessionsCard from "../components/dashboard/UpcomingSessionsCard";
 
 export default function DashboardPage() {
   return (
+<<<<<<< HEAD
     <div className="min-h-screen bg-[#ff7a22]">
       {/* Responsive Top Header with Mobile & Desktop More Options */}
       <Navbar />
@@ -52,6 +53,11 @@ export default function DashboardPage() {
           <UpcomingSessionsCard sessions={[]} />
         </div>
       </main>
+=======
+    <div className="flex min-h-screen flex-col items-left justify-between p-24">
+      <h1 className="text-6xl font-bold color-green-500">MentorMe</h1>
+
+>>>>>>> parent of 311c563 (Merge branch 'main' of https://github.com/MentorMe-EER4189/MentorMe)
     </div>
   );
 }
