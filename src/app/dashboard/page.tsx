@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DashboardClient, { type Goal, type Mentor, type Session } from "./DashboardClient";
@@ -9,7 +10,7 @@ async function signOut() {
 	redirect("/login");
 }
 
-export default async function Dashboard() {
+async function DashboardContent() {
 	const supabase = await createClient();
 	const { data: { user } } = await supabase.auth.getUser();
 	if (!user) redirect("/login");
@@ -30,5 +31,13 @@ export default async function Dashboard() {
 			goals={(goals.data ?? []) as Goal[]}
 			signOut={signOut}
 		/>
+	);
+}
+
+export default function Dashboard() {
+	return (
+		<Suspense fallback={<main className="min-h-screen bg-[#090909]" />}>
+			<DashboardContent />
+		</Suspense>
 	);
 }
