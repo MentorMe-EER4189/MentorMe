@@ -39,7 +39,7 @@ const STATUS: Record<Session["status"], string> = {
 
 const inputClass =
 	"w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm outline-none transition placeholder:text-white/25 focus:border-orange-400";
-const card = "rounded-2xl border border-white/[0.08] bg-[#121212] p-5";
+const card = "rounded-2xl border border-white/[0.08] bg-[#121212] p-4 sm:p-5";
 
 function Avatar({ name }: { name: string }) {
 	return (
@@ -150,9 +150,9 @@ export default function DashboardClient(props: {
 	const minDateTime = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
 	return (
-		<main className="min-h-screen bg-[#090909] text-white selection:bg-orange-400 selection:text-black">
+		<main className="min-h-dvh bg-[#090909] text-white selection:bg-orange-400 selection:text-black">
 			<header className="sticky top-0 z-20 border-b border-white/[0.07] bg-[#090909]/90 backdrop-blur">
-				<div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+				<div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
 					<Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
 						<span className="grid h-8 w-8 place-items-center rounded-lg bg-orange-400 font-black text-black">m</span>
 						mentor<span className="-ml-2 text-orange-400">me</span>
@@ -161,7 +161,7 @@ export default function DashboardClient(props: {
 						<button className="rounded-full border border-white/15 px-4 py-2 text-xs transition hover:border-orange-400 hover:bg-orange-400 hover:text-black">Log out</button>
 					</form>
 				</div>
-				<nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-6 pb-3">
+				<nav aria-label="Dashboard" className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-3 sm:px-6">
 					{TABS.map((t) => (
 						<button
 							key={t.id}
@@ -176,13 +176,13 @@ export default function DashboardClient(props: {
 				</nav>
 			</header>
 
-			<div className="mx-auto max-w-6xl px-6 py-8">
+			<div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
 				{error && !booking && <p className="mb-5 rounded-xl border border-red-400/20 bg-red-400/5 px-4 py-3 text-sm text-red-400">{error}</p>}
 
 				{tab === "overview" && (
 					<div className="space-y-6">
 						<div>
-							<h1 className="text-3xl font-semibold tracking-tight">Hi {firstName} 👋</h1>
+							<h1 className="break-words text-2xl font-semibold tracking-tight sm:text-3xl">Hi {firstName} 👋</h1>
 							<p className="mt-1.5 text-sm text-white/50">
 								{memberSince ? `Member since ${new Date(memberSince).toLocaleDateString("en-LK", { dateStyle: "long", timeZone: "Asia/Colombo" })}. ` : ""}
 								Here’s where you stand today.
@@ -288,9 +288,9 @@ export default function DashboardClient(props: {
 
 				{tab === "goals" && (
 					<div className="mx-auto max-w-2xl space-y-5">
-						<form onSubmit={addGoal} className="flex gap-3">
-							<input value={goalText} onChange={(e) => setGoalText(e.target.value)} maxLength={120} placeholder="What are you working toward?" className={inputClass} />
-							<button disabled={busy} className="rounded-full bg-orange-400 px-6 text-sm font-semibold text-black transition hover:bg-orange-300 disabled:opacity-50">Add</button>
+						<form onSubmit={addGoal} className="flex gap-2 sm:gap-3">
+							<input value={goalText} onChange={(e) => setGoalText(e.target.value)} maxLength={120} placeholder="What are you working toward?" className={`${inputClass} min-w-0 flex-1`} />
+							<button disabled={busy} className="shrink-0 rounded-full bg-orange-400 px-5 text-sm font-semibold text-black transition hover:bg-orange-300 disabled:opacity-50 sm:px-6">Add</button>
 						</form>
 						{goals.length === 0 && <p className="text-sm text-white/45">No goals yet. Start with one small step.</p>}
 						<ul className="space-y-2">
@@ -307,8 +307,8 @@ export default function DashboardClient(props: {
 			</div>
 
 			{booking && (
-				<div className="fixed inset-0 z-30 grid place-items-center bg-black/70 px-6" onClick={() => setBooking(null)}>
-					<form onSubmit={book} onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-[28px] border border-white/10 bg-[#151515] p-7">
+				<div className="fixed inset-0 z-30 grid place-items-center overflow-y-auto bg-black/70 p-4 sm:p-6" onClick={() => setBooking(null)}>
+				<form onSubmit={book} onClick={(e) => e.stopPropagation()} className="my-auto w-full max-w-md rounded-[24px] border border-white/10 bg-[#151515] p-5 sm:rounded-[28px] sm:p-7">
 						<div className="flex items-center gap-3.5"><Avatar name={booking.name} /><div><h2 className="font-semibold">Book {booking.name}</h2><p className="text-xs text-white/45">{booking.role}</p></div></div>
 						<label className="mt-6 block text-xs text-white/60" htmlFor="when">Date & time</label>
 						<input id="when" type="datetime-local" min={minDateTime} value={when} onChange={(e) => setWhen(e.target.value)} className={`${inputClass} mt-2 [color-scheme:dark]`} />

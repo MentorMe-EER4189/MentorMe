@@ -44,7 +44,7 @@ async function DashboardContent() {
 
 export default function Dashboard() {
 	return (
-		<Suspense fallback={<main className="min-h-screen bg-[#090909]" />}>
+		<Suspense fallback={<main className="min-h-dvh bg-[#090909]" />}>
 			<DashboardContent />
 		</Suspense>
 	);

@@ -45,7 +45,7 @@ async function AdminContent() {
 
 export default function AdminPage() {
 	return (
-		<Suspense fallback={<main className="min-h-screen bg-[#090909]" />}>
+		<Suspense fallback={<main className="min-h-dvh bg-[#090909]" />}>
 			<AdminContent />
 		</Suspense>
 	);

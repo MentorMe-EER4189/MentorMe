@@ -224,7 +224,7 @@ function SignupForm() {
 	}
 
 	return (
-		<form onSubmit={handleSubmit} noValidate className="rounded-[30px] border border-white/10 bg-[#151515] p-7 shadow-2xl shadow-black/50 sm:p-9">
+		<form onSubmit={handleSubmit} noValidate className="rounded-[24px] border border-white/10 bg-[#151515] p-5 shadow-2xl shadow-black/50 sm:rounded-[30px] sm:p-9">
 			<h1 className="text-2xl font-semibold tracking-tight">Create your account</h1>
 			<p className="mt-2 text-sm text-white/50">Join MentorMe and find your guide.</p>
 
@@ -355,15 +355,15 @@ function SignupForm() {
 
 export default function SignupPage() {
 	return (
-		<main className="relative grid min-h-screen place-items-center bg-[#090909] px-6 py-10 text-white selection:bg-orange-400 selection:text-black">
+		<main className="relative grid min-h-dvh place-items-center bg-[#090909] px-4 py-16 text-white selection:bg-orange-400 selection:text-black sm:px-6 sm:py-10">
 			<Link
 				href="/"
-				className="absolute left-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/65 transition hover:border-orange-400 hover:bg-orange-400 hover:text-black"
+				className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs text-white/65 transition hover:border-orange-400 hover:bg-orange-400 hover:text-black sm:left-6 sm:top-6 sm:px-4 sm:text-sm"
 			>
 				<span aria-hidden="true">←</span> Back to home
 			</Link>
 
-			<div className="w-full max-w-xl pt-12 sm:pt-0">
+			<div className="w-full max-w-xl pt-8 sm:pt-0">
 				<Link href="/" className="mb-8 flex items-center justify-center gap-2 text-lg font-semibold tracking-tight">
 					<span className="grid h-8 w-8 place-items-center rounded-lg bg-orange-400 font-black text-black">m</span>
 					mentor<span className="-ml-2 text-orange-400">me</span>

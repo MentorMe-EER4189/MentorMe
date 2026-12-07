@@ -41,7 +41,7 @@ async function MentorContent() {
 
 export default function MentorPage() {
 	return (
-		<Suspense fallback={<main className="min-h-screen bg-[#090909]" />}>
+		<Suspense fallback={<main className="min-h-dvh bg-[#090909]" />}>
 			<MentorContent />
 		</Suspense>
 	);

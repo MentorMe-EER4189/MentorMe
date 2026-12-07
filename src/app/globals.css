@@ -1,7 +1,29 @@
 @import "tailwindcss";
 
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
 body {
-  background-color: #1c1917; /* Outer frame backdrop matching your mockup */
+  min-height: 100%;
+  overflow-x: clip;
+  background-color: #1c1917;
   margin: 0;
   padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }

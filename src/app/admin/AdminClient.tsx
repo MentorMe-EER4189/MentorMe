@@ -73,7 +73,7 @@ const SESSION_STYLE: Record<AdminSession["status"], string> = {
 
 const inputClass =
 	"rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm outline-none transition placeholder:text-white/25 focus:border-orange-400";
-const card = "rounded-2xl border border-white/[0.08] bg-[#121212] p-5";
+const card = "rounded-2xl border border-white/[0.08] bg-[#121212] p-4 sm:p-5";
 const rowClass = "flex flex-wrap items-center gap-3.5 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5";
 const chip = (on: boolean) =>
 	`rounded-full border px-3.5 py-2 text-xs capitalize transition ${
@@ -353,9 +353,9 @@ export default function AdminClient(props: {
 	];
 
 	return (
-		<main className="min-h-screen bg-[#090909] text-white selection:bg-orange-400 selection:text-black">
+		<main className="min-h-dvh bg-[#090909] text-white selection:bg-orange-400 selection:text-black">
 			<header className="sticky top-0 z-20 border-b border-white/[0.07] bg-[#090909]/90 backdrop-blur">
-				<div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+				<div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
 					<Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
 						<span className="grid h-8 w-8 place-items-center rounded-lg bg-orange-400 font-black text-black">m</span>
 						mentor<span className="-ml-2 text-orange-400">me</span>
@@ -365,7 +365,7 @@ export default function AdminClient(props: {
 						<button className="rounded-full border border-white/15 px-4 py-2 text-xs transition hover:border-orange-400 hover:bg-orange-400 hover:text-black">Log out</button>
 					</form>
 				</div>
-				<nav className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-6 pb-3">
+				<nav aria-label="Admin dashboard" className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-3 sm:px-6">
 					{tabs.map((t) => (
 						<button
 							key={t.id}
@@ -383,7 +383,7 @@ export default function AdminClient(props: {
 				</nav>
 			</header>
 
-			<div className="mx-auto max-w-6xl px-6 py-8">
+			<div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
 				{error && <p className="mb-5 rounded-xl border border-red-400/20 bg-red-400/5 px-4 py-3 text-sm text-red-400">{error}</p>}
 				{notice && <p className="mb-5 rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-sm text-emerald-400">{notice}</p>}
 
@@ -392,7 +392,7 @@ export default function AdminClient(props: {
 					<div className="space-y-6">
 						<div>
 							<h1 className="text-3xl font-semibold tracking-tight">Admin overview</h1>
-							<p className="mt-1.5 text-sm text-white/50">
+							<p className="mt-1.5 break-words text-sm text-white/50">
 								{pending.length > 0 ? (
 									<>
 										{pending.length} mentor application{pending.length > 1 ? "s" : ""} waiting for review.{" "}
@@ -474,7 +474,7 @@ export default function AdminClient(props: {
 											<p className="mt-2 text-sm leading-6 text-white/55">{p.mentor_bio}</p>
 											<p className="mt-2 text-[11px] text-white/35">Applied {fmt(p.created_at)}</p>
 										</div>
-										<div className="flex gap-2">
+										<div className="flex flex-wrap gap-2">
 											{act(`approve:${p.id}`, "Approve", () => approve(p.id), { primary: true })}
 											{act(`reject:${p.id}`, "Reject", () => reject(p.id), { confirm: "Confirm reject" })}
 										</div>
@@ -628,7 +628,7 @@ export default function AdminClient(props: {
 			{/* ───────── User detail panel ───────── */}
 			{selected && (
 				<div className="fixed inset-0 z-30 flex justify-end bg-black/60" onClick={() => setSelectedId(null)}>
-					<aside onClick={(e) => e.stopPropagation()} className="h-full w-full max-w-md overflow-y-auto border-l border-white/10 bg-[#121212] p-6">
+					<aside onClick={(e) => e.stopPropagation()} className="h-full w-full max-w-md overflow-y-auto border-l border-white/10 bg-[#121212] p-4 sm:p-6">
 						<div className="flex items-start justify-between">
 							<div className="flex items-center gap-3.5">
 								<Avatar name={fullName(selected)} />

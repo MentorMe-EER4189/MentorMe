@@ -55,7 +55,7 @@ export default function ResetPasswordPage() {
 	const inputClass = "mt-2 w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm outline-none transition placeholder:text-white/25 focus:border-orange-400";
 
 	return (
-		<main className="grid min-h-screen place-items-center bg-[#090909] px-6 text-white selection:bg-orange-400 selection:text-black">
+		<main className="grid min-h-dvh place-items-center bg-[#090909] px-4 py-10 text-white selection:bg-orange-400 selection:text-black sm:px-6">
 			<div className="w-full max-w-md">
 				<Link href="/" className="mb-8 flex items-center justify-center gap-2 text-lg font-semibold tracking-tight">
 					<span className="grid h-8 w-8 place-items-center rounded-lg bg-orange-400 font-black text-black">m</span>
@@ -65,7 +65,7 @@ export default function ResetPasswordPage() {
 				{ready === "checking" && <div className="h-64 rounded-[30px] border border-white/10 bg-[#151515]" />}
 
 				{ready === "invalid" && (
-					<div className="rounded-[30px] border border-white/10 bg-[#151515] p-7 text-center shadow-2xl shadow-black/50 sm:p-9">
+					<div className="rounded-[24px] border border-white/10 bg-[#151515] p-5 text-center shadow-2xl shadow-black/50 sm:rounded-[30px] sm:p-9">
 						<h1 className="text-2xl font-semibold tracking-tight">This link has expired</h1>
 						<p className="mt-3 text-sm leading-6 text-white/55">
 							Reset links work once and expire after a short time. Request a new one and open it in the same browser.
@@ -77,7 +77,7 @@ export default function ResetPasswordPage() {
 				)}
 
 				{ready === "ok" && (
-					<form onSubmit={handleSubmit} noValidate className="rounded-[30px] border border-white/10 bg-[#151515] p-7 shadow-2xl shadow-black/50 sm:p-9">
+					<form onSubmit={handleSubmit} noValidate className="rounded-[24px] border border-white/10 bg-[#151515] p-5 shadow-2xl shadow-black/50 sm:rounded-[30px] sm:p-9">
 						<h1 className="text-2xl font-semibold tracking-tight">Set a new password</h1>
 						<p className="mt-2 text-sm text-white/50">Choose a strong password you haven’t used before.</p>
 
