@@ -76,7 +76,10 @@ export default function LoginPage() {
 					<label className="mt-7 block text-xs text-white/60" htmlFor="email">Email</label>
 					<input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputClass} />
 
-					<label className="mt-5 block text-xs text-white/60" htmlFor="password">Password</label>
+					<div className="mt-5 flex items-center justify-between">
+						<label className="block text-xs text-white/60" htmlFor="password">Password</label>
+						<Link href="/forgot-password" className="text-xs text-orange-400 hover:underline">Forgot password?</Link>
+					</div>
 					<input id="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className={inputClass} />
 
 					{error && <p className="mt-4 text-xs text-red-400">{error}</p>}
