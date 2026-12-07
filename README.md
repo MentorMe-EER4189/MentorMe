@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Landing page data
+
+The landing page lists active mentors and calculates mentor/category/rating statistics from Supabase. If row-level security prevents public reads of active mentor profiles or the registered-member count, configure `SUPABASE_SERVICE_ROLE_KEY` in the server environment. This key bypasses row-level security and must never be exposed with a `NEXT_PUBLIC_` prefix. Without it, queries use the public policies and the member count is omitted.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

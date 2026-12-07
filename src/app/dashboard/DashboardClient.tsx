@@ -70,12 +70,13 @@ function SessionRow({ s, onCancel, disabled }: { s: Session; onCancel?: () => vo
 export default function DashboardClient(props: {
 	firstName: string;
 	memberSince: string | null;
+	mentorApplicationStatus: "pending" | "approved" | "rejected" | null;
 	mentors: Mentor[];
 	sessions: Session[];
 	goals: Goal[];
 	signOut: () => Promise<void>;
 }) {
-	const { firstName, memberSince, mentors, sessions, goals, signOut } = props;
+	const { firstName, memberSince, mentorApplicationStatus, mentors, sessions, goals, signOut } = props;
 	const router = useRouter();
 	const supabase = createClient();
 
@@ -181,6 +182,11 @@ export default function DashboardClient(props: {
 
 				{tab === "overview" && (
 					<div className="space-y-6">
+						{mentorApplicationStatus === "pending" && (
+							<p className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-sm text-amber-300">
+								Your application is pending for review from administration.
+							</p>
+						)}
 						<div>
 							<h1 className="break-words text-2xl font-semibold tracking-tight sm:text-3xl">Hi {firstName} 👋</h1>
 							<p className="mt-1.5 text-sm text-white/50">

@@ -17,7 +17,7 @@ async function DashboardContent() {
 
 	const { data: profile } = await supabase
 		.from("profiles")
-		.select("first_name, created_at, role")
+		.select("first_name, created_at, role, mentor_status")
 		.eq("id", user.id)
 		.single();
 
@@ -34,6 +34,7 @@ async function DashboardContent() {
 		<DashboardClient
 			firstName={profile?.first_name ?? user.email ?? "there"}
 			memberSince={profile?.created_at ?? null}
+			mentorApplicationStatus={profile?.mentor_status ?? null}
 			mentors={(mentors.data ?? []) as Mentor[]}
 			sessions={(sessions.data ?? []) as Session[]}
 			goals={(goals.data ?? []) as Goal[]}

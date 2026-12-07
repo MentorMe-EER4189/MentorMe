@@ -27,3 +27,32 @@ textarea {
     font-size: 16px;
   }
 }
+
+.mentor-marquee-track {
+  animation: mentor-marquee 45s linear infinite;
+}
+
+.mentor-marquee:hover .mentor-marquee-track,
+.mentor-marquee:focus-within .mentor-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes mentor-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mentor-marquee {
+    overflow-x: auto;
+  }
+
+  .mentor-marquee-track {
+    animation: none;
+  }
+
+  .mentor-marquee-copy {
+    display: none;
+  }
+}
