@@ -15,8 +15,16 @@ async function DashboardContent() {
 	const { data: { user } } = await supabase.auth.getUser();
 	if (!user) redirect("/login");
 
-	const [profile, mentors, sessions, goals] = await Promise.all([
-		supabase.from("profiles").select("first_name, created_at").eq("id", user.id).single(),
+	const { data: profile } = await supabase
+		.from("profiles")
+		.select("first_name, created_at, role")
+		.eq("id", user.id)
+		.single();
+
+	if (profile?.role === "admin") redirect("/admin");
+	if (profile?.role === "mentor") redirect("/mentor");
+
+	const [mentors, sessions, goals] = await Promise.all([
 		supabase.from("mentors").select("*").order("rating", { ascending: false }),
 		supabase.from("sessions").select("*, mentors(name, role)").order("scheduled_at"),
 		supabase.from("goals").select("*").order("created_at", { ascending: false }),
@@ -24,8 +32,8 @@ async function DashboardContent() {
 
 	return (
 		<DashboardClient
-			firstName={profile.data?.first_name ?? user.email ?? "there"}
-			memberSince={profile.data?.created_at ?? null}
+			firstName={profile?.first_name ?? user.email ?? "there"}
+			memberSince={profile?.created_at ?? null}
 			mentors={(mentors.data ?? []) as Mentor[]}
 			sessions={(sessions.data ?? []) as Session[]}
 			goals={(goals.data ?? []) as Goal[]}
