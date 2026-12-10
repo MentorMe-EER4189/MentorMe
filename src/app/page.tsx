@@ -127,7 +127,7 @@ export default function Home() {
 				<div className="hidden items-center gap-8 text-sm text-white/60 md:flex"><a className="transition hover:text-white" href="#how">How it works</a><a className="transition hover:text-white" href="#mentors">Find a mentor</a><a className="transition hover:text-white" href="#stories">Stories</a></div>
 				<div className="flex items-center gap-3">
 					<Link href="/login" className="px-4 py-2.5 text-sm text-white/65 transition hover:text-white">Login</Link>
-					<Link href="/login" className="flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm transition hover:border-orange-400 hover:bg-orange-400 hover:text-black">Get started <Arrow /></Link>
+					<Link href="/signup" className="flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm transition hover:border-orange-400 hover:bg-orange-400 hover:text-black">Get started <Arrow /></Link>
 				</div>
 			</nav>
 

@@ -19,7 +19,7 @@ const GENDERS = [
 	{ value: "other", label: "Other" },
 ];
 
-const CATEGORIES = ["Product design", "Engineering", "Startups", "Marketing", "Data", "Career growth", "Other"];
+const CATEGORIES = ["Teacher","Product design", "Engineering", "Startups", "Marketing", "Data", "Career growth", "Other"];
 
 const MIN_AGE = 10;
 const MENTOR_MIN_AGE = 18;
