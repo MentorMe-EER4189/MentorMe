@@ -143,7 +143,7 @@ export default function Home() {
 				<div className="relative mx-auto w-full max-w-[500px] animate-[fadeUp_.9s_.15s_ease-out_both] lg:ml-auto">
 					<div className="absolute -right-7 -top-8 h-44 w-44 rounded-full border border-orange-400/15" /><div className="absolute -bottom-10 -left-9 h-56 w-56 rounded-full bg-orange-500/10 blur-[80px]" />
 					<div className="relative rounded-[30px] border border-white/10 bg-[#151515] p-5 shadow-2xl shadow-black/50 sm:p-7">
-						<div className="flex items-center justify-between"><div><p className="text-xs text-white/40">A little more clarity</p><h2 className="mt-1 text-lg font-semibold">Your people are here.</h2></div><span className="grid h-10 w-10 place-items-center rounded-full bg-orange-400/10 text-xl text-orange-400">✦</span></div>
+						<div className="flex items-center justify-between"><div><p className="text-xs text-white/40">A little more clarity</p><h2 className="mt-1 text-lg font-semibold">Your people are here.</h2></div></div>
 						<div className="mt-6">
 							<Suspense fallback={<HeroMentorsFallback />}>
 								<HeroMentors />
@@ -151,7 +151,6 @@ export default function Home() {
 						</div>
 						<div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-5"><p className="text-xs text-white/45">A good conversation can change everything.</p><a href="#mentors" className="text-xs font-medium text-orange-400">Explore all →</a></div>
 					</div>
-					<div className="absolute -bottom-7 right-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#1a1a1a] px-4 py-3 shadow-xl sm:right-[-18px]"><span className="grid h-9 w-9 place-items-center rounded-xl bg-orange-400 text-black">✦</span><div><p className="text-xs font-semibold">Made for your growth</p><p className="mt-0.5 text-[10px] text-white/45">One conversation at a time</p></div></div>
 				</div>
 			</section>
 
@@ -171,7 +170,9 @@ export default function Home() {
 
 			<section id="start" className="relative mx-6 mb-16 overflow-hidden rounded-[32px] bg-orange-400 px-6 py-14 text-center text-black sm:px-12 sm:py-16 lg:mx-auto lg:max-w-7xl"><div className="pointer-events-none absolute -right-12 -top-32 h-72 w-72 rounded-full border border-black/10" /><div className="pointer-events-none absolute -bottom-48 left-10 h-80 w-80 rounded-full border border-black/10" /><div className="relative"><p className="text-xs font-semibold uppercase tracking-[.2em] text-black/60">Your next step is closer than you think</p><h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-[-.045em] sm:text-5xl">You don’t have to do it alone.</h2><p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-black/65">Find someone who sees your potential—and knows how to help you get there.</p><Link href="/signup" className="mt-8 inline-flex items-center gap-3 rounded-full bg-black px-6 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-black/80">Let’s find your mentor <Arrow /></Link></div></section>
 
-			<footer className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 pb-8 text-xs text-white/35 sm:flex-row lg:px-10"><Link href="/" className="font-semibold text-white/70">mentor<span className="text-orange-400">me</span></Link><p>Good things grow together. © 2026 MentorMe</p><div className="flex gap-5"><Link className="transition hover:text-white" href="/">Privacy</Link><Link className="transition hover:text-white" href="/">Terms</Link><a className="transition hover:text-white" href="mailto:hello@mentor-me.example">Contact</a></div></footer>
+			<footer className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 pb-8 text-xs text-white/35 sm:flex-row lg:px-10"><Link href="/" className="font-semibold text-white/70">mentor<span className="text-orange-400">me</span></Link><p>Good things grow together. © 2026 MentorMe</p>
+			<div>Design By <span className="text-orange-400">SINETH HARSHANA | PANSILU RASHMIKA | LAKMIN RUBASINGHE </span></div>
+			<div className="flex gap-5"><Link className="transition hover:text-white" href="/">Privacy</Link><Link className="transition hover:text-white" href="/">Terms</Link><a className="transition hover:text-white" href="mailto:hello@mentor-me.example">Contact</a></div></footer>
 			<style>{`@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }`}</style>
 		</main>
 	);
